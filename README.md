@@ -5,14 +5,24 @@
 This is our personal dashboard, built for a tablet-friendly, clean interface. It's designed for our household, but you're welcome to fork it or take ideas from it.
 
 **Views:**
-- **Home:** people, weather and Pi-hole badges, then one section per room with lights, Dysons and temperature, humidity and VOC readings
+- **Home:** people, weather and Pi-hole badges, then one section per room with its temperature, a 24-hour temperature graph, lights and Dysons. Humidity and VOC only show when they're outside the green range
+- **Lights:** every light by room, including ones with no room set
+- **Air:** 24-hour temperature, humidity and VOC graphs per room, coloured by Airthings' suggested thresholds
 - **Cats:** weight and litter box visits per cat, feeder batteries, and Litter-Robot litter, waste drawer and filter dates
 - **Cameras:** every Ring camera, labeled by room
-- **Health:** devices that are fully offline, last backup, speed test, Pi-hole and sensor batteries
+- **Health:** devices that are fully offline, last backup, speed test, Pi-hole, router status, devices connected to Wi-Fi and sensor batteries
 
 ## Prerequisites
 
-Home Assistant 2025.1 or later. The dashboard only uses built-in cards (sections views, heading, tile, picture-entity, markdown and button), so no HACS frontend cards are required.
+Home Assistant 2025.1 or later, plus one HACS frontend card:
+- mini-graph-card (for the colour-threshold air graphs)
+
+Everything else uses built-in cards (sections views, heading, tile, picture-entity, markdown and button).
+
+**Thresholds** (Airthings' suggested ranges):
+- Temperature: blue under 66°F, green 66–74°F, yellow 74–80°F, red above 80°F
+- Humidity: red under 25%, yellow 25–30%, green 30–60%, yellow 60–70%, red above 70%
+- VOC: green under 250 ppb, yellow 250–2,000 ppb, red above 2,000 ppb
 
 Entity IDs are specific to our home. If you fork this, swap them for yours.
 

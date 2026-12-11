@@ -1,10 +1,12 @@
 ## 0.1.0
-- Feature: Rebuilt as four sections views: Home, Cats, Cameras and Health
-- Feature: Home shows each room's lights, Dysons and air readings in one section, with people, weather and Pi-hole as badges
+- Feature: Rebuilt as six sections views: Home, Lights, Air, Cats, Cameras and Health
+- Feature: Home shows each room's temperature and a 24-hour temperature graph without drilling down (#1), with lights and Dysons in the same section
+- Feature: Humidity and VOC badges on Home only appear when a reading is outside the green range, and full graphs are one tap away on the Air view (#2)
+- Feature: Lights view lists every light by room, one tap from the top navigation (#3)
+- Feature: Health view shows Pi-hole status, speed test, router status and devices connected to Wi-Fi (#4), plus fully offline devices, last backup and sensor batteries
 - Feature: Cats view shows weight and visits for Tyco, Zuko and Iroh, feeder batteries, and both Litter-Robots' litter, waste drawer and filter dates
 - Feature: Cameras view shows all six Ring cameras with their real names
-- Feature: Health view lists fully offline devices, last backup, speed test, Pi-hole and sensor batteries
-- Enhancement: Uses built-in cards only, so the dashboard no longer depends on HACS frontend cards (down from 1,751 lines to about 450)
+- Enhancement: Keeps the Airthings colour thresholds on mini-graph-card graphs; everything else uses built-in cards, so auto-entities, Mushroom, stack-in-card and card-mod are no longer needed
 - Fix: Resource paths in example-configuration.yml now use /local/community instead of /hacsfiles
 - Removed: Per-room device subviews and the Living Room filter on a "living_room_lights" area that no longer exists
 

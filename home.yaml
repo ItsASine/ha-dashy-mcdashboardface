@@ -1,6 +1,6 @@
 # Dashy McDashboardface v0.1.0
-# Built-in Home Assistant cards only (sections views, tiles, headings).
-# No HACS frontend cards are needed for this dashboard.
+# Built-in Home Assistant cards (sections views, tiles, headings),
+# plus mini-graph-card for the colour-threshold air graphs.
 title: Home Dashboard
 views:
   # ---------------------------------------------------------------- Home
@@ -32,8 +32,46 @@ views:
                 entity: sensor.living_room_temperature
               - type: entity
                 entity: sensor.living_room_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.living_room_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.living_room_humidity
+                        above: 60
               - type: entity
                 entity: sensor.living_room_voc
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.living_room_voc
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.living_room_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: &temp_thresholds
+                - value: 0
+                  color: "#2196f3"
+                - value: 66
+                  color: "#4caf50"
+                - value: 74
+                  color: "#ffc107"
+                - value: 80
+                  color: "#f44336"
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           - type: tile
             entity: light.living_room
             name: Living Room Lights
@@ -64,8 +102,38 @@ views:
                 entity: sensor.living_room_air_2_temperature
               - type: entity
                 entity: sensor.living_room_air_2_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.living_room_air_2_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.living_room_air_2_humidity
+                        above: 60
               - type: entity
                 entity: sensor.living_room_air_2_voc
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.living_room_air_2_voc
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.living_room_air_2_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           - type: tile
             entity: light.dining_dining
             name: Dining Lights
@@ -84,8 +152,38 @@ views:
                 entity: sensor.kitchen_temperature
               - type: entity
                 entity: sensor.kitchen_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.kitchen_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.kitchen_humidity
+                        above: 60
               - type: entity
                 entity: sensor.kitchen_voc
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.kitchen_voc
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.kitchen_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           - type: tile
             entity: light.range_light
             name: Range Light
@@ -103,8 +201,38 @@ views:
                 entity: sensor.bedroom_temperature
               - type: entity
                 entity: sensor.bedroom_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.bedroom_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.bedroom_humidity
+                        above: 60
               - type: entity
                 entity: sensor.bedroom_voc
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.bedroom_voc
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.bedroom_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           - type: tile
             entity: light.bedroom
             name: Bedroom Lights
@@ -135,8 +263,38 @@ views:
                 entity: sensor.kayla_office_air_temperature
               - type: entity
                 entity: sensor.kayla_office_air_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.kayla_office_air_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.kayla_office_air_humidity
+                        above: 60
               - type: entity
                 entity: sensor.kayla_office_air_vocs
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.kayla_office_air_vocs
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.kayla_office_air_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           - type: tile
             entity: light.kayla_s_office_kayla_s_office
             name: Office Lights
@@ -161,8 +319,38 @@ views:
                 entity: sensor.eric_office_air_temperature
               - type: entity
                 entity: sensor.eric_office_air_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.eric_office_air_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.eric_office_air_humidity
+                        above: 60
               - type: entity
                 entity: sensor.eric_office_air_vocs
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.eric_office_air_vocs
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.eric_office_air_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           - type: tile
             entity: fan.eric_s_office_dyson
             name: Dyson
@@ -173,21 +361,702 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Bathrooms
+            heading: Bathroom
             icon: mdi:shower
-          - type: tile
-            entity: sensor.bathroom_temperature
-            name: Bathroom
-          - type: tile
-            entity: sensor.bathroom_humidity
-            name: Bathroom
+            badges:
+              - type: entity
+                entity: sensor.bathroom_temperature
+              - type: entity
+                entity: sensor.bathroom_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.bathroom_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.bathroom_humidity
+                        above: 60
+              - type: entity
+                entity: sensor.bathroom_voc
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.bathroom_voc
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.bathroom_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
           # The "bedroom air 2" sensor lives in the Bathroom 2 area
+          - type: heading
+            heading: Bathroom 2
+            heading_style: subtitle
+            icon: mdi:shower
+            badges:
+              - type: entity
+                entity: sensor.bedroom_air_2_temperature
+              - type: entity
+                entity: sensor.bedroom_air_2_humidity
+                visibility:  # only when not green (30-60%)
+                  - condition: or
+                    conditions:
+                      - condition: numeric_state
+                        entity: sensor.bedroom_air_2_humidity
+                        below: 30.01
+                      - condition: numeric_state
+                        entity: sensor.bedroom_air_2_humidity
+                        above: 60
+              - type: entity
+                entity: sensor.bedroom_air_2_voc
+                visibility:  # only when not green (250 ppb or less)
+                  - condition: numeric_state
+                    entity: sensor.bedroom_air_2_voc
+                    above: 250
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.bedroom_air_2_temperature
+            height: 50
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: false
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+  # -------------------------------------------------------------- Lights
+  - title: Lights
+    path: lights
+    icon: mdi:lightbulb-group
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living Room
+            icon: mdi:sofa
           - type: tile
-            entity: sensor.bedroom_air_2_temperature
-            name: Bathroom 2
+            entity: light.living_room
+            name: Living Room Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
           - type: tile
-            entity: sensor.bedroom_air_2_humidity
-            name: Bathroom 2
+            entity: light.hue_play_1
+            name: Play 1
+          - type: tile
+            entity: light.hue_play_2
+            name: Play 2
+          - type: tile
+            entity: light.lyra_floor_lamp
+            name: Lyra Floor Lamp
+          - type: tile
+            entity: light.hue_ambiance_lamp_1
+            name: Ambiance Lamp
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dining Room
+            icon: mdi:table-chair
+          - type: tile
+            entity: light.dining_dining
+            name: Dining Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen
+            icon: mdi:stove
+          - type: tile
+            entity: light.range_light
+            name: Range Light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom
+            icon: mdi:bed
+          - type: tile
+            entity: light.bedroom
+            name: Bedroom Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.left_play
+            name: Left Play
+          - type: tile
+            entity: light.right_play
+            name: Right Play
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kayla's Office
+            icon: mdi:desk
+          - type: tile
+            entity: light.kayla_s_office_kayla_s_office
+            name: Office Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+
+      # These lights have no area set in Home Assistant yet.
+      - type: grid
+        cards:
+          - type: heading
+            heading: No room set
+            icon: mdi:help-circle-outline
+          - type: tile
+            entity: light.hue_play_floor_lamp_large_1
+            name: Hue Floor Lamp
+          - type: tile
+            entity: light.hue_play_floor_lamp_large_1_2
+            name: Hue Play floor lamp large 1
+          - type: tile
+            entity: light.go_table_lamp_1
+            name: Go table lamp
+          - type: tile
+            entity: light.go_table_lamp_1_2
+            name: Go table lamp 1
+          - type: tile
+            entity: light.bulb_string_lights
+            name: Bulb String Lights
+          - type: tile
+            entity: light.festavia_bulb_string_light_1
+            name: Festavia string light
+
+  # ----------------------------------------------------------------- Air
+  # Thresholds follow Airthings' suggested ranges. Line colour changes with the value.
+  - title: Air
+    path: air
+    icon: mdi:air-filter
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living Room
+            icon: mdi:sofa
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.living_room_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.living_room_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: &humidity_thresholds
+                - value: 0
+                  color: "#f44336"
+                - value: 25
+                  color: "#ffc107"
+                - value: 30
+                  color: "#4caf50"
+                - value: 60
+                  color: "#ffc107"
+                - value: 70
+                  color: "#f44336"
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.living_room_voc
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: &voc_thresholds
+                - value: 0
+                  color: "#4caf50"
+                - value: 250
+                  color: "#ffc107"
+                - value: 2000
+                  color: "#f44336"
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dining Room
+            icon: mdi:table-chair
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.living_room_air_2_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.living_room_air_2_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.living_room_air_2_voc
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen
+            icon: mdi:stove
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.kitchen_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.kitchen_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.kitchen_voc
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom
+            icon: mdi:bed
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.bedroom_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.bedroom_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.bedroom_voc
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kayla's Office
+            icon: mdi:desk
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.kayla_office_air_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.kayla_office_air_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.kayla_office_air_vocs
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Eric's Office
+            icon: mdi:desk
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.eric_office_air_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.eric_office_air_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.eric_office_air_vocs
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bathroom
+            icon: mdi:shower
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.bathroom_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.bathroom_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.bathroom_voc
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bathroom 2
+            icon: mdi:shower
+          - type: custom:mini-graph-card
+            name: Temperature
+            entities:
+              - entity: sensor.bedroom_air_2_temperature
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *temp_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: Humidity
+            entities:
+              - entity: sensor.bedroom_air_2_humidity
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *humidity_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
+          - type: custom:mini-graph-card
+            name: VOC
+            entities:
+              - entity: sensor.bedroom_air_2_voc
+            height: 60
+            hours_to_show: 24
+            points_per_hour: 2
+            line_width: 2
+            gradient: true
+            color_thresholds: *voc_thresholds
+            show:
+              name: true
+              icon: false
+              state: true
+              labels: false
+              points: false
+            grid_options:
+              columns: 12
 
   # ---------------------------------------------------------------- Cats
   - title: Cats
@@ -412,6 +1281,25 @@ views:
             name: Ads blocked
             grid_options:
               columns: 12
+          - type: tile
+            entity: sensor.helicarrier1_state
+            name: Router
+            grid_options:
+              columns: 12
+          - type: markdown
+            content: |
+              **{{ (states('sensor.diamond_city_radio_clients') | int(0))
+                + (states('sensor.radio_new_vegas_clients') | int(0))
+                + (states('sensor.galaxy_news_radio_clients') | int(0)) }}** devices connected to Wi-Fi
+          - type: tile
+            entity: sensor.galaxy_news_radio_clients
+            name: Galaxy News Radio
+          - type: tile
+            entity: sensor.radio_new_vegas_clients
+            name: Radio New Vegas
+          - type: tile
+            entity: sensor.diamond_city_radio_clients
+            name: Diamond City Radio
 
       - type: grid
         cards:

@@ -1,7 +1,7 @@
 lovelace:
   mode: yaml
-  # The dashboard itself only uses built-in cards. These resources are only
-  # needed if your other dashboards still use these HACS cards. Paths use
+  # This dashboard needs mini-graph-card. The other resources are only needed
+  # if your other dashboards still use those HACS cards. Paths use
   # /local/community, which replaced the old /hacsfiles path.
   resources:
     - url: /local/community/lovelace-auto-entities/auto-entities.js
