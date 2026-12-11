@@ -1,4 +1,4 @@
-# Dashy McDashboardface v0.1.0
+# Dashy McDashboardface v0.1.1
 # Sections views styled with Mushroom and card-mod, plus stack-in-card
 # and mini-graph-card for the Airthings colour-threshold air graphs.
 title: Home Dashboard
@@ -435,18 +435,6 @@ views:
             visibility:
               - condition: state
                 entity: light.range_light
-                state_not:
-                  - unavailable
-                  - unknown
-          - type: custom:mushroom-entity-card
-            entity: sensor.range_temperature_measurement
-            name: Oven
-            grid_options:
-              columns: 6
-            card_mod: *borderless
-            visibility:
-              - condition: state
-                entity: sensor.range_temperature_measurement
                 state_not:
                   - unavailable
                   - unknown
@@ -2492,6 +2480,12 @@ views:
             name: Visits today
             grid_options:
               columns: 6
+            card_mod: *borderless
+          - type: custom:mushroom-entity-card
+            entity: sensor.tyco_2_battery_level
+            name: Feeder battery
+            grid_options:
+              columns: 12
             card_mod: *borderless
       - type: grid
         cards:

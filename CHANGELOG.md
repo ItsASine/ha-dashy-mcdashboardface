@@ -1,3 +1,7 @@
+## 0.1.1
+- Feature: Tyco's feeder battery shows on the Cats view, like Iroh's and Zuko's
+- Removed: Oven temperature card from the Kitchen section on Home
+
 ## 0.1.0
 - Feature: Rebuilt as six sections views: Home, Lights, Air, Cats, Cameras and Health
 - Feature: Home shows each room's temperature and a 24-hour temperature graph without drilling down (#1), with lights and Dysons in the same section
