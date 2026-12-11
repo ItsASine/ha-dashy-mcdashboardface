@@ -1,8 +1,8 @@
 lovelace:
   mode: yaml
-  # This dashboard needs mini-graph-card. The other resources are only needed
-  # if your other dashboards still use those HACS cards. Paths use
-  # /local/community, which replaced the old /hacsfiles path.
+  # This dashboard needs Mushroom, stack-in-card, card-mod and mini-graph-card.
+  # auto-entities is only needed if your other dashboards still use it.
+  # Paths use /local/community, which replaced the old /hacsfiles path.
   resources:
     - url: /local/community/lovelace-auto-entities/auto-entities.js
       type: module

@@ -6,7 +6,11 @@
 - Feature: Health view shows Pi-hole status, speed test, router status and devices connected to Wi-Fi (#4), plus fully offline devices, last backup and sensor batteries
 - Feature: Cats view shows weight and visits for Tyco, Zuko and Iroh, feeder batteries, and both Litter-Robots' litter, waste drawer and filter dates
 - Feature: Cameras view shows all six Ring cameras with their real names
-- Enhancement: Keeps the Airthings colour thresholds on mini-graph-card graphs; everything else uses built-in cards, so auto-entities, Mushroom, stack-in-card and card-mod are no longer needed
+- Enhancement: Every view uses Mushroom cards with borderless card-mod styling, and each room is one stack-in-card again
+- Enhancement: Temperature, humidity and VOC icons are colour-coded by Airthings' thresholds again, on Home and the Air view
+- Enhancement: Distinct room icons are back (bathtub and shower head for the bathrooms, laptop and desktop monitor for the offices, table for the dining room)
+- Enhancement: Offline readings are hidden again on Home and Air, and offline devices are hidden on Home. The Lights and Health views still show them
+- Change: auto-entities is no longer needed
 - Fix: Resource paths in example-configuration.yml now use /local/community instead of /hacsfiles
 - Removed: Per-room device subviews and the Living Room filter on a "living_room_lights" area that no longer exists
 

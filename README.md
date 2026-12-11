@@ -5,19 +5,20 @@
 This is our personal dashboard, built for a tablet-friendly, clean interface. It's designed for our household, but you're welcome to fork it or take ideas from it.
 
 **Views:**
-- **Home:** people, weather and Pi-hole badges, then one section per room with its temperature, a 24-hour temperature graph, lights and Dysons. Humidity and VOC only show when they're outside the green range
+- **Home:** people, weather and Pi-hole badges, then one card per room with a distinct room icon, colour-coded readings and a 24-hour temperature graph, followed by its lights and Dysons. Humidity and VOC only show when they're outside the green range. Any reading or device that's offline is hidden, so one dropped device doesn't clutter the page
 - **Lights:** every light by room, including ones with no room set
-- **Air:** 24-hour temperature, humidity and VOC graphs per room, coloured by Airthings' suggested thresholds
+- **Air:** temperature, humidity and VOC per room, each with a colour-coded icon and a 24-hour graph using Airthings' suggested thresholds. Offline sensors are hidden
 - **Cats:** weight and litter box visits per cat, feeder batteries, and Litter-Robot litter, waste drawer and filter dates
 - **Cameras:** every Ring camera, labeled by room
 - **Health:** devices that are fully offline, last backup, speed test, Pi-hole, router status, devices connected to Wi-Fi and sensor batteries
 
 ## Prerequisites
 
-Home Assistant 2025.1 or later, plus one HACS frontend card:
-- mini-graph-card (for the colour-threshold air graphs)
-
-Everything else uses built-in cards (sections views, heading, tile, picture-entity, markdown and button).
+Home Assistant 2025.1 or later, plus these HACS frontend cards:
+- Mushroom (v5 or later) for the room, light, device and sensor cards
+- card-mod for the borderless styling
+- stack-in-card to join each room's title, readings and graph into one card
+- mini-graph-card for the colour-threshold graphs
 
 **Thresholds** (Airthings' suggested ranges):
 - Temperature: blue under 66°F, green 66–74°F, yellow 74–80°F, red above 80°F
@@ -45,7 +46,7 @@ Copy the contents of [example-configuration.yml](example-configuration.yml) into
 
 If a card shows "Entity not available":
 1. The entity ID may differ in your home. Check it in Settings > Devices & services > Entities
-2. If the device is offline, the Health view lists it
+2. If the device is offline, Home and Air hide it, and the Health view lists it
 
 If the dashboard doesn't update after a HACS update:
 1. Go to Settings > Dashboards > Dashy McDashboardface

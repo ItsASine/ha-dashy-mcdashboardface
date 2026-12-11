@@ -3,7 +3,7 @@
   "content_in_root": true,
   "filename": "home.yaml",
   "render_readme": true,
-  "description": "A personalized, UX-first Home Assistant dashboard built on sections views, tile cards and mini-graph-card",
+  "description": "A personalized, UX-first Home Assistant dashboard built on sections views, Mushroom cards and mini-graph-card",
   "domain": "dashymcdashboardface",
   "type": "lovelace",
   "documentation": "https://github.com/itsasine/ha-dashy-mcdashboardface"
