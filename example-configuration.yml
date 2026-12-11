@@ -1,15 +1,18 @@
 lovelace:
   mode: yaml
+  # The dashboard itself only uses built-in cards. These resources are only
+  # needed if your other dashboards still use these HACS cards. Paths use
+  # /local/community, which replaced the old /hacsfiles path.
   resources:
-    - url: /hacsfiles/lovelace-auto-entities/auto-entities.js
+    - url: /local/community/lovelace-auto-entities/auto-entities.js
       type: module
-    - url: /hacsfiles/lovelace-mushroom/mushroom.js
+    - url: /local/community/lovelace-mushroom/mushroom.js
       type: module
-    - url: /hacsfiles/stack-in-card/stack-in-card.js
+    - url: /local/community/stack-in-card/stack-in-card.js
       type: module
-    - url: /hacsfiles/lovelace-card-mod/card-mod.js
+    - url: /local/community/lovelace-card-mod/card-mod.js
       type: module
-    - url: /hacsfiles/mini-graph-card/mini-graph-card-bundle.js
+    - url: /local/community/mini-graph-card/mini-graph-card-bundle.js
       type: module
   dashboards:
     dashy-mcdashboardface:

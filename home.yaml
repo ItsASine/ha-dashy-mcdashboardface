@@ -1,1752 +1,444 @@
+# Dashy McDashboardface v0.1.0
+# Built-in Home Assistant cards only (sections views, tiles, headings).
+# No HACS frontend cards are needed for this dashboard.
 title: Home Dashboard
 views:
+  # ---------------------------------------------------------------- Home
   - title: Home
     path: home
-    type: sidebar
-    badges: [ ]
-    cards:
-      - type: custom:stack-in-card
-        mode: vertical
+    icon: mdi:home
+    type: sections
+    max_columns: 4
+    badges:
+      - type: entity
+        entity: person.kayla
+        show_entity_picture: true
+      - type: entity
+        entity: person.eric
+        show_entity_picture: true
+      - type: entity
+        entity: weather.home
+      - type: entity
+        entity: binary_sensor.pi_hole
+        name: Pi-hole
+    sections:
+      - type: grid
         cards:
-          - type: custom:auto-entities
-            show_empty: true
-            card:
-              type: grid
-              columns: 2
-              square: false
-            card_param: cards
-            filter:
-              include:
-                - domain: person
-                  options:
-                    type: custom:mushroom-person-card
-                    layout: vertical
-                    fill_container: true
-                    primary_info: name
-                    secondary_info: state
-                    icon_type: entity-picture
-                    icon_size: large
-                    alignment: center
-                    card_mod:
-                      style: |
-                        ha-card {
-                          border: none;
-                          --mush-icon-size: 64px;  /* Makes person picture bigger */
-                          padding: 12px;
-                          width: 100%;
-                        }
-                        div.content {
-                          text-align: center;
-                          width: 100%;
-                        }
-                        /* Make text a bit larger */
-                        div.primary {
-                          font-size: 1.2em;
-                          font-weight: 500;
-                        }
-
-      - type: custom:stack-in-card
-        mode: vertical
-        cards:
-          - type: custom:mushroom-template-card
-            primary: Living Room
+          - type: heading
+            heading: Living Room
             icon: mdi:sofa
-            tap_action:
-              action: navigate
-              navigation_path: living-room
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.living_room_temperature
-                    state_not: unavailable
-                  - entity: sensor.living_room_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.living_room_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.living_room_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+            badges:
+              - type: entity
+                entity: sensor.living_room_temperature
+              - type: entity
+                entity: sensor.living_room_humidity
+              - type: entity
+                entity: sensor.living_room_voc
+          - type: tile
+            entity: light.living_room
+            name: Living Room Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.hue_play_1
+            name: Play 1
+          - type: tile
+            entity: light.hue_play_2
+            name: Play 2
+          - type: tile
+            entity: media_player.xbox_series_x
+            name: Xbox
+            grid_options:
+              columns: 12
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.living_room_humidity
-                    state_not: unavailable
-                  - entity: sensor.living_room_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.living_room_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.living_room_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.living_room_voc
-                    state_not: unavailable
-                  - entity: sensor.living_room_voc
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.living_room_voc
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.living_room_voc
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
+      - type: grid
         cards:
-          - type: custom:mushroom-template-card
-            primary: Dining Room
-            icon: mdi:table-furniture
-            tap_action:
-              action: navigate
-              navigation_path: dining-room
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.living_room_air_2_temperature
-                    state_not: unavailable
-                  - entity: sensor.living_room_air_2_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.living_room_air_2_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.living_room_air_2_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+          - type: heading
+            heading: Dining Room
+            icon: mdi:table-chair
+            badges:
+              # The "air 2" sensor lives in the Dining Room area
+              - type: entity
+                entity: sensor.living_room_air_2_temperature
+              - type: entity
+                entity: sensor.living_room_air_2_humidity
+              - type: entity
+                entity: sensor.living_room_air_2_voc
+          - type: tile
+            entity: light.dining_dining
+            name: Dining Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.living_room_air_2_humidity
-                    state_not: unavailable
-                  - entity: sensor.living_room_air_2_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.living_room_air_2_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.living_room_air_2_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.living_room_air_2_voc
-                    state_not: unavailable
-                  - entity: sensor.living_room_air_2_voc
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.living_room_air_2_voc
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.living_room_air_2_voc
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
+      - type: grid
         cards:
-          - type: custom:mushroom-template-card
-            primary: Bedroom
-            icon: mdi:bed
-            tap_action:
-              action: navigate
-              navigation_path: bedroom
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.bedroom_temperature
-                    state_not: unavailable
-                  - entity: sensor.bedroom_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bedroom_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bedroom_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.bedroom_humidity
-                    state_not: unavailable
-                  - entity: sensor.bedroom_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bedroom_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bedroom_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.bedroom_voc
-                    state_not: unavailable
-                  - entity: sensor.bedroom_voc
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bedroom_voc
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bedroom_voc
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
-        cards:
-          - type: custom:mushroom-template-card
-            primary: Kitchen
+          - type: heading
+            heading: Kitchen
             icon: mdi:stove
-            tap_action:
-              action: navigate
-              navigation_path: kitchen
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.kitchen_temperature
-                    state_not: unavailable
-                  - entity: sensor.kitchen_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.kitchen_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.kitchen_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+            badges:
+              - type: entity
+                entity: sensor.kitchen_temperature
+              - type: entity
+                entity: sensor.kitchen_humidity
+              - type: entity
+                entity: sensor.kitchen_voc
+          - type: tile
+            entity: light.range_light
+            name: Range Light
+          - type: tile
+            entity: sensor.range_temperature_measurement
+            name: Oven
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.kitchen_humidity
-                    state_not: unavailable
-                  - entity: sensor.kitchen_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.kitchen_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.kitchen_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.kitchen_voc
-                    state_not: unavailable
-                  - entity: sensor.kitchen_voc
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.kitchen_voc
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.kitchen_voc
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
+      - type: grid
         cards:
-          - type: custom:mushroom-template-card
-            primary: Bathroom
-            icon: mdi:bathtub
-            tap_action:
-              action: navigate
-              navigation_path: bathroom
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.bathroom_temperature
-                    state_not: unavailable
-                  - entity: sensor.bathroom_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bathroom_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bathroom_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+          - type: heading
+            heading: Bedroom
+            icon: mdi:bed
+            badges:
+              - type: entity
+                entity: sensor.bedroom_temperature
+              - type: entity
+                entity: sensor.bedroom_humidity
+              - type: entity
+                entity: sensor.bedroom_voc
+          - type: tile
+            entity: light.bedroom
+            name: Bedroom Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.left_play
+            name: Left Play
+          - type: tile
+            entity: light.right_play
+            name: Right Play
+          - type: tile
+            entity: fan.dyson
+            name: Dyson
+          - type: tile
+            entity: sensor.dyson_pm_2_5
+            name: PM2.5
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.bathroom_humidity
-                    state_not: unavailable
-                  - entity: sensor.bathroom_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bathroom_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bathroom_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.bathroom_voc
-                    state_not: unavailable
-                  - entity: sensor.bathroom_voc
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bathroom_voc
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bathroom_voc
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
+      - type: grid
         cards:
-          - type: custom:mushroom-template-card
-            primary: Bathroom 2
-            icon: mdi:shower-head
-            tap_action:
-              action: navigate
-              navigation_path: bathroom-2
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.bedroom_air_2_temperature
-                    state_not: unavailable
-                  - entity: sensor.bedroom_air_2_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bedroom_air_2_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bedroom_air_2_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+          - type: heading
+            heading: Kayla's Office
+            icon: mdi:desk
+            badges:
+              - type: entity
+                entity: sensor.kayla_office_air_temperature
+              - type: entity
+                entity: sensor.kayla_office_air_humidity
+              - type: entity
+                entity: sensor.kayla_office_air_vocs
+          - type: tile
+            entity: light.kayla_s_office_kayla_s_office
+            name: Office Lights
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: fan.kayla_s_office_dyson
+            name: Dyson
+          - type: tile
+            entity: climate.kayla_s_office_dyson
+            name: Dyson Heat
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.bedroom_air_2_humidity
-                    state_not: unavailable
-                  - entity: sensor.bedroom_air_2_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bedroom_air_2_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bedroom_air_2_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.bedroom_air_2_voc
-                    state_not: unavailable
-                  - entity: sensor.bedroom_air_2_voc
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.bedroom_air_2_voc
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.bedroom_air_2_voc
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
+      - type: grid
         cards:
-          - type: custom:mushroom-template-card
-            primary: Kayla's Office
-            icon: mdi:laptop
-            tap_action:
-              action: navigate
-              navigation_path: kayla-office
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.kayla_office_air_temperature
-                    state_not: unavailable
-                  - entity: sensor.kayla_office_air_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.kayla_office_air_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.kayla_office_air_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+          - type: heading
+            heading: Eric's Office
+            icon: mdi:desk
+            badges:
+              - type: entity
+                entity: sensor.eric_office_air_temperature
+              - type: entity
+                entity: sensor.eric_office_air_humidity
+              - type: entity
+                entity: sensor.eric_office_air_vocs
+          - type: tile
+            entity: fan.eric_s_office_dyson
+            name: Dyson
+          - type: tile
+            entity: climate.eric_s_office_dyson
+            name: Dyson Heat
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.kayla_office_air_humidity
-                    state_not: unavailable
-                  - entity: sensor.kayla_office_air_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.kayla_office_air_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.kayla_office_air_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-              - type: conditional
-                conditions:
-                  - entity: sensor.kayla_office_air_vocs
-                    state_not: unavailable
-                  - entity: sensor.kayla_office_air_vocs
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.kayla_office_air_vocs
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.kayla_office_air_vocs
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-      - type: custom:stack-in-card
-        mode: vertical
+      - type: grid
         cards:
-          - type: custom:mushroom-template-card
-            primary: Eric's Office
-            icon: mdi:desktop-tower-monitor
+          - type: heading
+            heading: Bathrooms
+            icon: mdi:shower
+          - type: tile
+            entity: sensor.bathroom_temperature
+            name: Bathroom
+          - type: tile
+            entity: sensor.bathroom_humidity
+            name: Bathroom
+          # The "bedroom air 2" sensor lives in the Bathroom 2 area
+          - type: tile
+            entity: sensor.bedroom_air_2_temperature
+            name: Bathroom 2
+          - type: tile
+            entity: sensor.bedroom_air_2_humidity
+            name: Bathroom 2
+
+  # ---------------------------------------------------------------- Cats
+  - title: Cats
+    path: cats
+    icon: mdi:cat
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Tyco
+            icon: mdi:cat
+          - type: picture-entity
+            entity: image.other_tyco
+            show_state: false
+            show_name: false
+          - type: tile
+            entity: sensor.tyco_weight
+            name: Weight
+          - type: tile
+            entity: sensor.tyco_visits_today
+            name: Visits today
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Zuko
+            icon: mdi:cat
+          - type: picture-entity
+            entity: image.other_zuko
+            show_state: false
+            show_name: false
+          - type: tile
+            entity: sensor.zuko_weight
+            name: Weight
+          - type: tile
+            entity: sensor.zuko_visits_today
+            name: Visits today
+          - type: tile
+            entity: sensor.zuko_s_new_feeder_battery_level
+            name: Feeder battery
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Iroh
+            icon: mdi:cat
+          - type: picture-entity
+            entity: image.other_iroh
+            show_state: false
+            show_name: false
+          - type: tile
+            entity: sensor.iroh_weight
+            name: Weight
+          - type: tile
+            entity: sensor.iroh_visits_today
+            name: Visits today
+          - type: tile
+            entity: sensor.iroh_s_feeder_battery_level
+            name: Feeder battery
+            grid_options:
+              columns: 12
+
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Litter-Robots
+            icon: mdi:delete-variant
+          - type: tile
+            entity: vacuum.radio_mew_vegas_litter_box
+            name: Radio Mew Vegas (Living Room)
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.radio_mew_vegas_litter_level
+            name: Litter
+          - type: tile
+            entity: sensor.radio_mew_vegas_waste_drawer
+            name: Waste drawer
+          - type: tile
+            entity: sensor.living_room_radio_mew_vegas_next_filter_replacement
+            name: Next filter
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: vacuum.galaxy_mews_radio_litter_box
+            name: Galaxy Mews Radio (Bedroom)
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: sensor.galaxy_mews_radio_litter_level
+            name: Litter
+          - type: tile
+            entity: sensor.galaxy_mews_radio_waste_drawer
+            name: Waste drawer
+          - type: tile
+            entity: sensor.bedroom_galaxy_mews_radio_next_filter_replacement
+            name: Next filter
+            grid_options:
+              columns: 12
+
+  # ------------------------------------------------------------- Cameras
+  - title: Cameras
+    path: cameras
+    icon: mdi:cctv
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Cameras
+            icon: mdi:cctv
+          # Ring entity IDs don't match the camera names, so names are set here.
+          - type: picture-entity
+            entity: camera.doorway
+            name: Living Room
+            camera_view: auto
+            grid_options:
+              columns: 6
+          - type: picture-entity
+            entity: camera.litterbox
+            name: Litterbox
+            camera_view: auto
+            grid_options:
+              columns: 6
+          - type: picture-entity
+            entity: camera.bedroom_left_cam
+            name: Bedroom (Kayla's side)
+            camera_view: auto
+            grid_options:
+              columns: 6
+          - type: picture-entity
+            entity: camera.bedroom_right_cam
+            name: Bedroom (Eric's side)
+            camera_view: auto
+            grid_options:
+              columns: 6
+          - type: picture-entity
+            entity: camera.kayla_s_office_cam
+            name: Kayla's Office
+            camera_view: auto
+            grid_options:
+              columns: 6
+          - type: picture-entity
+            entity: camera.eric_s_office_cam
+            name: Eric's Office
+            camera_view: auto
+            grid_options:
+              columns: 6
+
+  # -------------------------------------------------------------- Health
+  - title: Health
+    path: health
+    icon: mdi:heart-pulse
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Needs attention
+            icon: mdi:alert-circle-outline
+          - type: markdown
+            # Lists devices whose entities are all offline right now.
+            content: |
+              {% set skip = '(scene|image|button|select|event|update)\\.' %}
+              {% set bad = states
+                | selectattr('state', 'in', ['unavailable', 'unknown'])
+                | map(attribute='entity_id')
+                | reject('match', skip) | list %}
+              {% set ns = namespace(dead=[]) %}
+              {% for d in bad | map('device_id') | reject('none') | unique %}
+                {% set ents = device_entities(d) | reject('match', skip) | list %}
+                {% if ents and ents | reject('in', bad) | list | count == 0 %}
+                  {% set ns.dead = ns.dead + [device_attr(d, 'name_by_user') or device_attr(d, 'name')] %}
+                {% endif %}
+              {% endfor %}
+              {% if ns.dead %}**{{ ns.dead | count }}** devices are offline:
+              {% for n in ns.dead | sort %}
+              - {{ n }}
+              {%- endfor %}
+              {% else %}Everything is online.{% endif %}
+          - type: tile
+            entity: sensor.backup_last_successful_automatic_backup
+            name: Last backup
+            grid_options:
+              columns: 12
+          - type: button
+            name: Open repairs
+            icon: mdi:wrench
             tap_action:
               action: navigate
-              navigation_path: eric-office
-            card_mod:
-              style: |
-                ha-card {
-                  border: none
-                }
-          - type: horizontal-stack
-            cards:
-              - type: conditional
-                conditions:
-                  - entity: sensor.eric_office_air_temperature
-                    state_not: unavailable
-                  - entity: sensor.eric_office_air_temperature
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.eric_office_air_temperature
-                      icon: mdi:thermometer
-                      icon_color: >
-                        {% if states(entity) | float > 80 %}
-                          red
-                        {% elif states(entity) | float > 74 %}
-                          yellow
-                        {% elif states(entity) | float > 66 %}
-                          green
-                        {% else %}
-                          blue
-                        {% endif %}
-                      primary: Temperature
-                      secondary: "{{ states(entity) }} °F"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.eric_office_air_temperature
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#2196f3"
-                        - value: 66
-                          color: "#4caf50"
-                        - value: 74
-                          color: "#ffc107"
-                        - value: 80
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+              navigation_path: /config/repairs
+            grid_options:
+              columns: 12
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.eric_office_air_humidity
-                    state_not: unavailable
-                  - entity: sensor.eric_office_air_humidity
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.eric_office_air_humidity
-                      icon: mdi:water-percent
-                      icon_color: >
-                        {% if states(entity) | float > 70 %}
-                          red
-                        {% elif states(entity) | float > 60 %}
-                          yellow
-                        {% elif states(entity) | float > 30 %}
-                          green
-                        {% elif states(entity) | float > 25 %}
-                          yellow
-                        {% else %}
-                          red
-                        {% endif %}
-                      primary: Humidity
-                      secondary: "{{ states(entity) }} %"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.eric_office_air_humidity
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#f44336"
-                        - value: 25
-                          color: "#ffc107"
-                        - value: 30
-                          color: "#4caf50"
-                        - value: 60
-                          color: "#ffc107"
-                        - value: 70
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
+      - type: grid
+        cards:
+          - type: heading
+            heading: Network
+            icon: mdi:lan
+          - type: tile
+            entity: sensor.speedtest_download
+            name: Download
+          - type: tile
+            entity: sensor.speedtest_upload
+            name: Upload
+          - type: tile
+            entity: sensor.speedtest_ping
+            name: Ping
+          - type: tile
+            entity: binary_sensor.pi_hole
+            name: Pi-hole
+          - type: tile
+            entity: sensor.pi_hole_ads_percentage_blocked
+            name: Ads blocked
+            grid_options:
+              columns: 12
 
-              - type: conditional
-                conditions:
-                  - entity: sensor.eric_office_air_vocs
-                    state_not: unavailable
-                  - entity: sensor.eric_office_air_vocs
-                    state_not: unknown
-                card:
-                  type: vertical-stack
-                  cards:
-                    - type: custom:mushroom-template-card
-                      entity: sensor.eric_office_air_vocs
-                      icon: mdi:check-circle
-                      icon_color: >
-                        {% if states(entity) | float > 2000 %}
-                          red
-                        {% elif states(entity) | float > 250 %}
-                          yellow
-                        {% else %}
-                          green
-                        {% endif %}
-                      primary: VOC
-                      secondary: "{{ states(entity) }} ppb"
-                      layout: vertical
-                      fill_container: true
-                      tap_action:
-                        action: more-info
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-                    - type: custom:mini-graph-card
-                      entities:
-                        - entity: sensor.eric_office_air_vocs
-                      height: 50
-                      hours_to_show: 24
-                      points_per_hour: 2
-                      line_width: 2
-                      color_thresholds:
-                        - value: 0
-                          color: "#4caf50"
-                        - value: 250
-                          color: "#ffc107"
-                        - value: 2000
-                          color: "#f44336"
-                      gradient: true
-                      show:
-                        labels: false
-                        points: false
-                        name: false
-                        icon: false
-                        state: false
-                      card_mod:
-                        style: |
-                          ha-card {
-                            border: none;
-                          }
-
-  - title: Living Room
-    path: living-room
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Living Room Devices
-        filter:
-          include:
-            - area: living_room_new
-            - area: living_room_lights
-  - title: Dining Room
-    path: dining-room
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Dining Room Devices
-        filter:
-          include:
-            - area: dining_room_new
-  - title: Bedroom
-    path: bedroom
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Bedroom Devices
-        filter:
-          include:
-            - area: bedroom_new
-  - title: Kitchen
-    path: kitchen
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Kitchen Devices
-        filter:
-          include:
-            - area: kitchen_new
-  - title: Bathroom
-    path: bathroom
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Bathroom Devices
-        filter:
-          include:
-            - area: bathroom_new
-  - title: Bathroom 2
-    path: bathroom-2
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Bathroom 2 Devices
-        filter:
-          include:
-            - area: bathroom_new_2
-  - title: Kayla's Office
-    path: kayla-office
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Kayla's Office Devices
-        filter:
-          include:
-            - area: kayla_s_office_new
-  - title: Eric's Office
-    path: eric-office
-    type: sidebar
-    cards:
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Eric's Office Devices
-        filter:
-          include:
-            - area: eric_s_office_new
+      - type: grid
+        cards:
+          - type: heading
+            heading: Batteries
+            icon: mdi:battery
+          - type: tile
+            entity: sensor.living_room_battery
+            name: Living Room air
+          - type: tile
+            entity: sensor.living_room_air_2_battery
+            name: Dining Room air
+          - type: tile
+            entity: sensor.kitchen_battery
+            name: Kitchen air
+          - type: tile
+            entity: sensor.bedroom_battery
+            name: Bedroom air
+          - type: tile
+            entity: sensor.kayla_office_air_battery
+            name: Kayla's Office air
+          - type: tile
+            entity: sensor.eric_office_air_battery
+            name: Eric's Office air
+          - type: tile
+            entity: sensor.bathroom_battery
+            name: Bathroom air
+          - type: tile
+            entity: sensor.bedroom_air_2_battery
+            name: Bathroom 2 air

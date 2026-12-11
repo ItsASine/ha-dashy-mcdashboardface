@@ -2,21 +2,19 @@
 
 *A Home Assistant dashboard made of YAML, vibes, and a sadness for Dwain's being no longer maintained.*
 
-This is our personal Mushroom UI setup, built for a tablet-friendly, clean interface. It's designed for our household, but you're welcome to fork it or take ideas from it.
+This is our personal dashboard, built for a tablet-friendly, clean interface. It's designed for our household, but you're welcome to fork it or take ideas from it.
 
-**Features:**
-- Person chips with current zone and map tap-through
-- Room cards with at-a-glance temperature status
-- Clean rounded-corner aesthetic via Mushroom cards
+**Views:**
+- **Home:** people, weather and Pi-hole badges, then one section per room with lights, Dysons and temperature, humidity and VOC readings
+- **Cats:** weight and litter box visits per cat, feeder batteries, and Litter-Robot litter, waste drawer and filter dates
+- **Cameras:** every Ring camera, labeled by room
+- **Health:** devices that are fully offline, last backup, speed test, Pi-hole and sensor batteries
 
 ## Prerequisites
 
-This dashboard requires the following HACS Frontend integrations:
-- lovelace-auto-entities
-- lovelace-mushroom
-- stack-in-card
-- lovelace-card-mod
-- mini-graph-card
+Home Assistant 2025.1 or later. The dashboard only uses built-in cards (sections views, heading, tile, picture-entity, markdown and button), so no HACS frontend cards are required.
+
+Entity IDs are specific to our home. If you fork this, swap them for yours.
 
 ## Installation
 
@@ -35,11 +33,14 @@ Copy the contents of [example-configuration.yml](example-configuration.yml) into
 
 ## Troubleshooting
 
-If you see errors about missing custom cards:
-1. Ensure all prerequisite HACS Frontend integrations are installed
-2. Go to Configuration > Dashboards > Dashy McDashboardface
-3. Click ⋮ > Reload resources
-4. Refresh your browser
+If a card shows "Entity not available":
+1. The entity ID may differ in your home. Check it in Settings > Devices & services > Entities
+2. If the device is offline, the Health view lists it
+
+If the dashboard doesn't update after a HACS update:
+1. Go to Settings > Dashboards > Dashy McDashboardface
+2. Click ⋮ > Refresh
+3. Refresh your browser
 
 ---
 

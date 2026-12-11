@@ -3,7 +3,7 @@
   "content_in_root": true,
   "filename": "home.yaml",
   "render_readme": true,
-  "description": "A personalized, UX-first Home Assistant dashboard using Mushroom and Sections",
+  "description": "A personalized, UX-first Home Assistant dashboard built on sections views and tile cards",
   "domain": "dashymcdashboardface",
   "type": "lovelace",
   "documentation": "https://github.com/itsasine/ha-dashy-mcdashboardface"
