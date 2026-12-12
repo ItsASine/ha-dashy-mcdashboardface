@@ -1,4 +1,4 @@
-# Dashy McDashboardface v0.1.1
+# Dashy McDashboardface v0.1.2
 # Sections views styled with Mushroom and card-mod, plus stack-in-card
 # and mini-graph-card for the Airthings colour-threshold air graphs.
 title: Home Dashboard
@@ -1149,20 +1149,6 @@ views:
           - type: custom:mushroom-light-card
             entity: light.hue_play_2
             name: Play 2
-            use_light_color: true
-            grid_options:
-              columns: 6
-            card_mod: *borderless
-          - type: custom:mushroom-light-card
-            entity: light.lyra_floor_lamp
-            name: Lyra Floor Lamp
-            use_light_color: true
-            grid_options:
-              columns: 6
-            card_mod: *borderless
-          - type: custom:mushroom-light-card
-            entity: light.hue_ambiance_lamp_1
-            name: Ambiance Lamp
             use_light_color: true
             grid_options:
               columns: 6

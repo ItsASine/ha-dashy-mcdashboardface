@@ -1,3 +1,6 @@
+## 0.1.2
+- Removed: Lyra Floor Lamp and Ambiance Lamp cards from the Living Room on the Lights view, since both lamps are gone
+
 ## 0.1.1
 - Feature: Tyco's feeder battery shows on the Cats view, like Iroh's and Zuko's
 - Removed: Oven temperature card from the Kitchen section on Home
